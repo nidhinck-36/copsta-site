@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="ml">
-<head> 
-  <meta name="google-site-verification" content="3GSycTH-2O3gCGXderN4EQO0fbnXCt2M1P89Xzyq-Lk" />
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="CopsTA — Duty, Tour Note & TA/DA calculator for the Kerala Police. Developed by CPO 7634 Nidhin C K, Kannur City. Duty Passport, TA Bill, Tour Note generation, grade-aware travelling allowance, and print-ready forms." />
-  <meta name="keywords" content="CopsTA, Kerala Police, Duty Passport, TA Bill, Tour Note generation, Travelling Allowance, CPO 7634 Nidhin C K, Kannur City, nidhinck-36, copsta-releases" />
+  <meta name="description" content="CopsTA — പോലീസ് സേനാംഗങ്ങളുടെ യാത്രാപ്പടി (TA/DA) ബില്ലും ഡ്യൂട്ടി രേഖകളും എളുപ്പമാക്കാൻ നിർമ്മിച്ച സമ്പൂർണ്ണ ആപ്ലിക്കേഷൻ. Developed by CPO 7634 Nidhin C K, Kannur City." />
+  <meta name="keywords" content="CopsTA, Kerala Police, TA DA Bill, Form TR 56, Form TR 56A, Duty Passport, Tour Note, Movement Order, DMS Backup, CPO 7634 Nidhin C K, Kannur City, nidhinck-36" />
   <meta name="author" content="CPO 7634 Nidhin C K, Kannur City" />
 
   <!-- Browser Tab & Google Search Favicon -->
@@ -13,26 +12,32 @@
   <link rel="apple-touch-icon" href="./copsta-icon.png" />
 
   <!-- Social Share Preview -->
-  <meta property="og:title" content="CopsTA — Duty, Tour Note & TA/DA Calculator for Kerala Police" />
-  <meta property="og:description" content="100% Offline-first Duty, Tour Note & TA/DA calculator built for Kerala Police by CPO 7634 Nidhin C K, Kannur City." />
+  <meta property="og:title" content="CopsTA — കേരള പോലീസ് TA/DA ബിൽ & ഡ്യൂട്ടി മാനേജ്‌മെന്റ് ആപ്പ്" />
+  <meta property="og:description" content="100% Offline-first Duty Passport, Tour Note, Movement Order & Form TR 56/56A TA/DA Bill Calculator for Kerala Police." />
   <meta property="og:image" content="./copsta-poster.png" />
   <meta property="og:type" content="website" />
 
-  <title>CopsTA — Duty, Tour Note & TA/DA Calculator for Kerala Police</title>
+  <title>CopsTA — കേരള പോലീസ് TA/DA ബിൽ &amp; ഡ്യൂട്ടി രേഖകൾ</title>
   <style>
     :root {
-      --bg: #081226;
-      --bg-gradient: radial-gradient(circle at top center, #13274f 0%, #081226 65%);
-      --card: #0f1d38;
-      --card-hover: #15284c;
+      --bg: #071022;
+      --bg-gradient: radial-gradient(circle at top center, #132952 0%, #071022 65%);
+      --card: #0e1c36;
+      --card-alt: #122444;
+      --card-hover: #162c52;
       --text: #f8fafc;
       --muted: #94a3b8;
       --gold: #f5b942;
       --gold-dark: #d99b26;
-      --border: #1e325c;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --sky: #38bdf8;
+      --border: #1e335e;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: "Noto Sans Malayalam", system-ui, -apple-system, Arial, sans-serif;
@@ -43,25 +48,77 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
+    /* Top Sticky Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 16, 34, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .nav-brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* Hero Section */
     header {
-      padding: 56px 0 48px;
+      padding: 52px 0 48px;
       text-align: center;
       border-bottom: 1px solid var(--border);
     }
 
     .app-icon-wrap {
-      width: 96px;
-      height: 96px;
+      width: 98px;
+      height: 98px;
       margin: 0 auto 18px;
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 6px;
-      background: linear-gradient(145deg, rgba(245, 185, 66, 0.35), rgba(56, 189, 248, 0.15));
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(145deg, rgba(245, 185, 66, 0.4), rgba(56, 189, 248, 0.18));
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -71,7 +128,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      border-radius: 16px;
+      border-radius: 18px;
       display: block;
     }
 
@@ -79,25 +136,43 @@
       display: inline-block;
       background: rgba(245, 185, 66, 0.14);
       color: var(--gold);
-      padding: 5px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 14px;
       border: 1px solid rgba(245, 185, 66, 0.35);
     }
 
     h1 {
-      font-size: 2.7rem;
-      margin-bottom: 12px;
+      font-size: 2.8rem;
+      margin-bottom: 10px;
       letter-spacing: -0.5px;
     }
 
+    .hero-tagline {
+      font-size: 1.2rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
     .subtitle {
-      color: var(--muted);
-      max-width: 740px;
+      color: #cbd5e1;
+      max-width: 780px;
+      margin: 0 auto 24px;
+      font-size: 1.02rem;
+    }
+
+    .privacy-banner {
+      max-width: 760px;
       margin: 0 auto 26px;
-      font-size: 1.05rem;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #bbf7d0;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.92rem;
     }
 
     .pills {
@@ -109,12 +184,13 @@
     }
 
     .pill {
-      background: rgba(15, 29, 56, 0.9);
+      background: rgba(14, 28, 54, 0.95);
       border: 1px solid var(--border);
       color: #cbd5e1;
       font-size: 0.82rem;
-      padding: 4px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
+      font-weight: 600;
     }
 
     .actions {
@@ -127,18 +203,22 @@
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       padding: 13px 24px;
       border-radius: 10px;
       text-decoration: none;
       font-weight: 700;
+      font-size: 0.96rem;
       transition: 0.2s ease;
+      cursor: pointer;
+      border: none;
     }
 
     .btn-primary {
       background: var(--gold);
-      color: #081226;
-      box-shadow: 0 6px 20px rgba(245, 185, 66, 0.25);
+      color: #071022;
+      box-shadow: 0 6px 22px rgba(245, 185, 66, 0.28);
     }
 
     .btn-primary:hover {
@@ -157,18 +237,29 @@
       background: var(--card-hover);
     }
 
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+      transform: translateY(-1px);
+    }
+
     .stats-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
       margin-top: 36px;
     }
 
     .stat-item {
-      background: rgba(15, 29, 56, 0.75);
+      background: rgba(14, 28, 54, 0.8);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 15px;
       text-align: center;
     }
 
@@ -184,25 +275,36 @@
     }
 
     section {
-      padding: 48px 0;
+      padding: 52px 0;
       border-bottom: 1px solid var(--border);
     }
 
-    h2 {
-      font-size: 1.5rem;
-      margin-bottom: 18px;
+    .section-header {
+      margin-bottom: 24px;
     }
 
+    .section-header h2 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Feature Cards Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 18px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 22px;
       transition: 0.2s ease;
       display: flex;
@@ -212,18 +314,30 @@
 
     .card:hover {
       border-color: rgba(245, 185, 66, 0.45);
+      background: var(--card-alt);
       transform: translateY(-2px);
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--sky);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
     }
 
     .card h3 {
       color: var(--gold);
       margin-bottom: 10px;
-      font-size: 1.12rem;
+      font-size: 1.14rem;
     }
 
     .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
+      color: #cbd5e1;
+      font-size: 0.94rem;
     }
 
     .card-photo {
@@ -236,17 +350,158 @@
       cursor: zoom-in;
     }
 
+    /* Download & Install Tabs */
+    .download-box {
+      background: linear-gradient(135deg, rgba(14, 28, 54, 0.95), rgba(22, 44, 82, 0.85));
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .download-box h3 {
+      color: var(--gold);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .download-box p {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      max-width: 640px;
+    }
+
+    .play-note {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: #fde68a;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #071022;
+      border-color: var(--gold);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 24px;
+    }
+
+    .tab-panel.active { display: block; }
+
+    .tab-panel h3 {
+      color: var(--gold);
+      margin-bottom: 14px;
+      font-size: 1.15rem;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      color: #e2e8f0;
+      font-size: 0.96rem;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(245, 185, 66, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(245, 185, 66, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Security Warnings Section */
+    .warning-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .warning-card {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .warning-card h3 {
+      color: #fbbf24;
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .warning-card p {
+      color: #e2e8f0;
+      font-size: 0.93rem;
+    }
+
+    .code-tag {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      color: var(--gold);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    /* Poster Box */
     .poster-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px;
+      padding: 20px;
       text-align: center;
     }
 
     .poster-box img {
       max-width: 100%;
-      width: 720px;
+      width: 760px;
       height: auto;
       border-radius: 10px;
       display: block;
@@ -259,16 +514,17 @@
       font-size: 0.9rem;
     }
 
+    /* Developer Section */
     .dev-card {
-      background: linear-gradient(135deg, rgba(15, 29, 56, 0.95), rgba(19, 39, 79, 0.85));
-      border: 1px solid rgba(245, 185, 66, 0.35);
+      background: linear-gradient(135deg, rgba(14, 28, 54, 0.95), rgba(19, 39, 79, 0.85));
+      border: 1px solid rgba(245, 185, 66, 0.38);
       border-radius: 16px;
-      padding: 24px;
+      padding: 26px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 20px;
     }
 
     .dev-profile {
@@ -279,43 +535,48 @@
     }
 
     .dev-photo {
-      width: 84px;
-      height: 84px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--gold);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
       cursor: zoom-in;
       flex-shrink: 0;
     }
 
     .dev-info h3 {
       color: var(--gold);
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       margin-bottom: 4px;
     }
 
     .dev-info p {
-      color: var(--muted);
-      font-size: 0.95rem;
+      color: #cbd5e1;
+      font-size: 0.94rem;
+    }
+
+    .dev-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     footer {
-      padding: 32px 0;
+      padding: 36px 0;
       text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
     }
 
-    footer p {
-      margin-bottom: 6px;
-    }
+    footer p { margin-bottom: 6px; }
 
     footer a {
       color: var(--gold);
       text-decoration: none;
     }
 
+    /* Image Modal */
     .modal {
       display: none;
       position: fixed;
@@ -338,6 +599,22 @@
   </style>
 </head>
 <body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="nav-brand" href="#">
+        <img src="./copsta-icon.png" alt="CopsTA" onerror="this.style.display='none'" />
+        <span>CopsTA</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">പ്രധാന ഫീച്ചറുകൾ</a>
+        <a href="#install">ഡൗൺലോഡ് &amp; ഇൻസ്റ്റാളേഷൻ</a>
+        <a href="#warnings">വിൻഡോസ് വാണിംഗുകൾ</a>
+        <a href="#poster">പോസ്റ്റർ</a>
+        <a href="#developer">ഡെവലപ്പർ</a>
+      </div>
+    </div>
+  </nav>
+
   <header>
     <div class="container">
       <div class="app-icon-wrap">
@@ -346,99 +623,228 @@
 
       <div class="badge">Free Lifetime • Windows &amp; Android</div>
       <h1>CopsTA</h1>
+      <p class="hero-tagline">പോലീസ് സേനാംഗങ്ങളുടെ യാത്രാപ്പടി (TA/DA) ബില്ലും ഡ്യൂട്ടി രേഖകളും എളുപ്പമാക്കാൻ</p>
       <p class="subtitle">
-        കേരള പോലീസിലെ ഡ്യൂട്ടി രേഖകൾ, ടൂർ നോട്ട് തയ്യാറാക്കൽ, TA/DA ബിൽ കണക്കുകൂട്ടൽ എന്നിവ ലളിതവും വേഗതയേറിയതുമാക്കാൻ നിർമ്മിച്ച സ്മാർട്ട് ടൂൾ. എല്ലാ വിവരങ്ങളും നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ സുരക്ഷിതമായി സൂക്ഷിക്കുന്നു.
+        പോലീസ് സ്റ്റേഷനുകളിലെയും യൂണിറ്റുകളിലെയും ദൈനംദിന ഡ്യൂട്ടി വിവരങ്ങൾ സൂക്ഷിക്കാനും യാത്രാപ്പടി (TA/DA) ബില്ലുകൾ വേഗത്തിലും കൃത്യതയോടെയും തയ്യാറാക്കാനും സഹായിക്കുന്ന പ്രായോഗിക ആപ്ലിക്കേഷനാണ് CopsTA. ഓരോ യാത്രയ്ക്കും ഡ്യൂട്ടി പാസ്‌പോർട്ടുകളും ടൂർ നോട്ടുകളും മാസാന്ത്യ TA ബില്ലുകളും തയ്യാറാക്കുമ്പോൾ നേരിടുന്ന സമയനഷ്ടവും ഫോർമാറ്റിംഗ് ബുദ്ധിമുട്ടുകളും കുറയ്ക്കുക എന്ന ലക്ഷ്യത്തോടെയാണ് ഇത് രൂപകൽപ്പന ചെയ്തിരിക്കുന്നത്.
       </p>
 
+      <div class="privacy-banner">
+        🔒 <strong>100% ഡാറ്റാ സ്വകാര്യത &amp; സുരക്ഷ (Offline / Local Storage):</strong> ഓഫീസ് / പേഴ്‌സണൽ ഡാറ്റ ഉപയോക്താവിന്റെ സിസ്റ്റത്തിലോ ഫോണിലോ തന്നെയാണ് സൂക്ഷിക്കുന്നത്. ക്ലൗഡ് അക്കൗണ്ടോ ഇന്റർനെറ്റോ ആവശ്യമില്ല.
+      </div>
+
       <div class="pills">
-        <span class="pill">OFFLINE FIRST</span>
-        <span class="pill">NO ACCOUNT</span>
-        <span class="pill">NO CLOUD</span>
-        <span class="pill">DUTY PASSPORT &amp; TA BILL</span>
+        <span class="pill">OFFLINE / LOCAL STORAGE</span>
+        <span class="pill">FORM TR 56 / TR 56A</span>
+        <span class="pill">MOVEMENT ORDER</span>
+        <span class="pill">AI AUDITOR</span>
+        <span class="pill">DMS BACKUP SUPPORT</span>
       </div>
 
       <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/nidhinck-36/copsta-releases/releases/latest" target="_blank" rel="noopener">Download Latest Release</a>
-        <a class="btn btn-secondary" href="#poster">Full Infographic Poster</a>
+        <a class="btn btn-primary" href="https://github.com/nidhinck-36/copsta-releases/releases/latest" target="_blank" rel="noopener">ഔദ്യോഗിക ഡൗൺലോഡ് ലിങ്ക് (Latest Release)</a>
+        <a class="btn btn-secondary" href="#install">ഇൻസ്റ്റാളേഷൻ ഗൈഡ്</a>
       </div>
 
       <div class="stats-bar">
         <div class="stat-item">
-          <strong>100%</strong>
-          <span>Works Offline</span>
+          <strong>100% Offline</strong>
+          <span>Local Device Storage</span>
         </div>
         <div class="stat-item">
-          <strong>6 Forms</strong>
-          <span>Print-Ready PDF &amp; Excel</span>
+          <strong>TR 56 / 56A</strong>
+          <span>Print, PDF &amp; Excel Export</span>
         </div>
         <div class="stat-item">
-          <strong>4 Pay Grades</strong>
-          <span>Auto Ladder &amp; Ceiling</span>
+          <strong>AI Auditor</strong>
+          <span>Duplicate &amp; Overlap Check</span>
         </div>
         <div class="stat-item">
           <strong>Windows &amp; Android</strong>
-          <span>x64 EXE &amp; arm64 APK</span>
+          <span>Portable, Installer &amp; APK</span>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section id="capabilities">
-      <h2>പ്രധാന സവിശേഷതകൾ (Capabilities)</h2>
+    <!-- Features Section -->
+    <section id="features">
+      <div class="section-header">
+        <h2>CopsTA-യിലെ പ്രധാന ഫീച്ചറുകൾ</h2>
+        <p>സ്റ്റേഷൻ-തല ഡ്യൂട്ടി രേഖകൾ മുതൽ മാസാന്ത്യ TA ബിൽ തയ്യാറാക്കൽ വരെയുള്ള സമ്പൂർണ്ണ സൗകര്യങ്ങൾ</p>
+      </div>
+
       <div class="grid">
         <div class="card">
           <div>
-            <h3>Duty Passport</h3>
-            <p>ഡ്യൂട്ടി ഓർഡറുകൾ, ടൂർ നോട്ട് നിരകൾ, ഹാൾട്ട്, കിലോമീറ്റർ, വാറന്റുകൾ, അഡ്വാൻസ്, ഗ്രേഡ് അടിസ്ഥാനമാക്കിയുള്ള TA എന്നിവ കൃത്യമായി രേഖപ്പെടുത്താനും സേവ് ചെയ്ത പാസ്‌പോർട്ടുകൾ എളുപ്പത്തിൽ അപ്‌ഡേറ്റ് ചെയ്യാനും സഹായിക്കുന്നു.</p>
+            <span class="card-badge">01 • NOMINAL ROLL</span>
+            <h3>നോമിനൽ റോൾ അപ്‌ലോഡ് &amp; പേഴ്‌സണൽ പ്രൊഫൈലുകൾ</h3>
+            <p>നോമിനൽ റോൾ അപ്‌ലോഡ് ചെയ്ത് സേനാംഗങ്ങളുടെ പ്രൊഫൈലുകൾ ഒറ്റയടിക്ക് സൃഷ്ടിക്കാം. റാങ്ക്, PEN, അടിസ്ഥാന വിവരങ്ങൾ എന്നിവ എളുപ്പത്തിൽ കൈകാര്യം ചെയ്യാം.</p>
           </div>
-          <img class="card-photo" src="./duty-passport.png" alt="Duty Passport Screenshot" onerror="this.style.display='none'" onclick="openCustomModal('./duty-passport.png', 'Duty Passport')" />
+          <img class="card-photo" src="./nominal-roll.png" alt="Nominal Roll & Profiles" onerror="this.style.display='none'" onclick="openCustomModal('./nominal-roll.png', 'Nominal Roll & Profiles')" />
         </div>
 
         <div class="card">
           <div>
-            <h3>TA Bill</h3>
-            <p>തിരഞ്ഞെടുത്ത ഉദ്യോഗസ്ഥരുടെയോ പാസ്‌പോർട്ടുകളുടെയോ അടിസ്ഥാനത്തിൽ TA/DA ബിൽ തുക സ്വയമേവ കണക്കാക്കി, പ്രിന്റ് ചെയ്യാവുന്ന Form T.R 56-A, PDF, Excel എന്നിവയായി വേഗത്തിൽ തയ്യാറാക്കാം.</p>
+            <span class="card-badge">02 • DUTY PASSPORT &amp; TOUR NOTE</span>
+            <h3>ഡ്യൂട്ടി പാസ്‌പോർട്ട് &amp; ടൂർ നോട്ട്</h3>
+            <p>ഡ്യൂട്ടി വിവരങ്ങൾ നൽകി ഡ്യൂട്ടി പാസ്‌പോർട്ടുകൾ തയ്യാറാക്കാനും എഡിറ്റ് ചെയ്യാനും സൂക്ഷിക്കാനും യാത്രാ/ടൂർ നോട്ടുകൾ വേഗത്തിൽ ജനറേറ്റ് ചെയ്യാനും സാധിക്കും.</p>
           </div>
-          <img class="card-photo" src="./ta-bill.png" alt="TA Bill Screenshot" onerror="this.style.display='none'" onclick="openCustomModal('./ta-bill.png', 'TA Bill')" />
+          <img class="card-photo" src="./duty-passport.png" alt="Duty Passport & Tour Note" onerror="this.style.display='none'" onclick="openCustomModal('./duty-passport.png', 'Duty Passport & Tour Note')" />
         </div>
 
         <div class="card">
           <div>
-            <h3>Tour Note Generation</h3>
-            <p>യാത്രാ സമയങ്ങൾ, ഡ്യൂട്ടി സ്ഥലങ്ങൾ, കിലോമീറ്റർ, ഹാൾട്ട് വിവരങ്ങൾ എന്നിവ ചേർത്ത് കൃത്യമായ Tour Note എളുപ്പത്തിൽ തയ്യാറാക്കാൻ സൗകര്യമൊരുക്കുന്നു.</p>
+            <span class="card-badge">03 • MONTHLY TA BILL</span>
+            <h3>പ്രതിമാസ TA ബിൽ (Form TR 56 / TR 56A) തയ്യാറാക്കൽ</h3>
+            <p>തിരഞ്ഞെടുത്ത മാസത്തെ ഡ്യൂട്ടി വിവരങ്ങളുടെ അടിസ്ഥാനത്തിൽ പ്രതിമാസ TA ബിൽ തയ്യാറാക്കാം. Print Preview, Print Bill, Save PDF, Excel എക്സ്പോർട്ട് തുടങ്ങിയ സൗകര്യങ്ങൾ ലഭ്യമാണ്.</p>
           </div>
-          <img class="card-photo" src="./tour-note.png" alt="Tour Note Screenshot" onerror="this.style.display='none'" onclick="openCustomModal('./tour-note.png', 'Tour Note')" />
+          <img class="card-photo" src="./ta-bill.png" alt="Form TR 56 / TR 56A TA Bill" onerror="this.style.display='none'" onclick="openCustomModal('./ta-bill.png', 'Form TR 56 / TR 56A TA Bill')" />
         </div>
 
         <div class="card">
           <div>
-            <h3>Grade, Ladder &amp; Ceiling</h3>
-            <p>റാങ്ക് അല്ലാതെ ബേസിക് പേ അടിസ്ഥാനമാക്കിയുള്ള ഗ്രേഡ്, Halt ladder (1 unit = ½ DA), കിലോമീറ്റർ നിരക്കുകൾ, കേരള TA/DA സീലിംഗ് എന്നിവ താനെ കണക്കാക്കുന്നു.</p>
+            <span class="card-badge">04 • CONSOLIDATED REPORTS</span>
+            <h3>കൃത്യമായ സെലക്ഷൻ &amp; കൺസോളിഡേറ്റഡ് റിപ്പോർട്ടുകൾ</h3>
+            <p>TA ബിൽ സ്ക്രീനിൽ ആവശ്യമുള്ള പേഴ്‌സണലിനെയോ പാസ്‌പോർട്ടുകളെയോ സെലക്ട് ചെയ്ത് ബിൽ തയ്യാറാക്കാം; <strong>Reports → Travelling Allowance Bill</strong> വഴി കൺസോളിഡേറ്റഡ് റിപ്പോർട്ടും എടുക്കാം.</p>
           </div>
-          <img class="card-photo" src="./grade-ladder.png" alt="Grade and Ladder Screenshot" onerror="this.style.display='none'" onclick="openCustomModal('./grade-ladder.png', 'Grade & Ladder')" />
+          <img class="card-photo" src="./consolidated-report.png" alt="Consolidated TA Reports" onerror="this.style.display='none'" onclick="openCustomModal('./consolidated-report.png', 'Consolidated TA Reports')" />
         </div>
 
         <div class="card">
           <div>
-            <h3>Offline Import &amp; AI Auditor</h3>
-            <p>ക്യാമറ, സ്കാൻ ചെയ്ത PDF, Excel അല്ലെങ്കിൽ DMS 2.1 MDB എന്നിവയിൽ നിന്ന് ഡാറ്റ ഇംപോർട്ട് ചെയ്യാം. ഡ്യൂട്ടി ഓവർലാപ്പിംഗ്, ഡ്യൂപ്ലിക്കേറ്റ് എൻട്രികൾ എന്നിവ AI Auditor പരിശോധിച്ച് മുന്നറിയിപ്പ് നൽകുന്നു.</p>
+            <span class="card-badge">05 • MOVEMENT ORDER</span>
+            <h3>മൂവ്മെന്റ് ഓർഡർ (Movement Order)</h3>
+            <p><strong>Reports</strong> വിഭാഗത്തിൽ നിന്നും ഡ്യൂട്ടി പാസ്‌പോർട്ട് വിവരങ്ങളും സ്റ്റേഷൻ വിവരങ്ങളും അടിസ്ഥാനമാക്കി മൂവ്മെന്റ് ഓർഡർ തയ്യാറാക്കി പ്രിന്റ്/PDF എടുക്കാം.</p>
           </div>
-          <img class="card-photo" src="./ai-auditor.png" alt="Offline Import and AI Auditor Screenshot" onerror="this.style.display='none'" onclick="openCustomModal('./ai-auditor.png', 'Offline Import & AI Auditor')" />
+          <img class="card-photo" src="./movement-order.png" alt="Movement Order" onerror="this.style.display='none'" onclick="openCustomModal('./movement-order.png', 'Movement Order')" />
         </div>
 
         <div class="card">
           <div>
-            <h3>Registers, Station Dashboard &amp; Backup</h3>
-            <p>ഉദ്യോഗസ്ഥരുടെ വിവരങ്ങൾ, വാഹനങ്ങൾ/സ്ഥലങ്ങൾ, ലോംഗ് റോൾ, സ്റ്റേഷൻ ഡാഷ്ബോർഡ്, പാസ്‌വേഡ് സുരക്ഷ, വൺ-ഫയൽ ബാക്കപ്പ്/റീസ്റ്റോർ എന്നിവയെല്ലാം ഓഫ്‌ലൈനായി ലഭ്യമാണ്.</p>
+            <span class="card-badge">06 • SMART AI AUDITOR</span>
+            <h3>സ്മാർട്ട് AI ഓഡിറ്റർ</h3>
+            <p>ഡ്യൂപ്ലിക്കേറ്റ് പാസ്‌പോർട്ട് നമ്പറുകൾ, ഓവർലാപ്പിങ് ഡ്യൂട്ടി സമയങ്ങൾ, വിട്ടുപോയ വിവരങ്ങൾ അല്ലെങ്കിൽ പൊരുത്തക്കേടുകൾ എന്നിവ കണ്ടെത്തി ഓഡിറ്റ് സഹായം നൽകുന്നു.</p>
           </div>
-          <img class="card-photo" src="./dashboard.png" alt="Station Dashboard Screenshot" onerror="this.style.display='none'" onclick="openCustomModal('./dashboard.png', 'Station Dashboard')" />
+          <img class="card-photo" src="./ai-auditor.png" alt="Smart AI Auditor" onerror="this.style.display='none'" onclick="openCustomModal('./ai-auditor.png', 'Smart AI Auditor')" />
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-badge">07 • BACKUP &amp; DMS SUPPORT</span>
+            <h3>ബാക്കപ്പ് &amp; റീസ്റ്റോർ + DMS ബാക്കപ്പ് പിന്തുണ</h3>
+            <p>ഫോണിൽ നിന്ന് തയ്യാറാക്കിയ ബാക്കപ്പ് കമ്പ്യൂട്ടറിലേക്ക് ഉപയോഗിക്കാനും, നിലവിൽ TA ബിൽ തയ്യാറാക്കാൻ ഉപയോഗിക്കുന്ന DMS സോഫ്റ്റ്‌വെയറിലെ ബാക്കപ്പ് ഉപയോഗിക്കാനും സാധിക്കും.</p>
+          </div>
+          <img class="card-photo" src="./backup-dms.png" alt="Backup & DMS Support" onerror="this.style.display='none'" onclick="openCustomModal('./backup-dms.png', 'Backup & DMS Support')" />
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-badge">08 • DIRECT SUPPORT</span>
+            <h3>ഡെവലപ്പറുമായി നേരിട്ട് ബന്ധപ്പെടാം</h3>
+            <p>ആപ്പിലെ <strong>Chat with Developer</strong> ഓപ്ഷൻ വഴി വാട്സാപ്പിലൂടെ നേരിട്ട് സംശയങ്ങളും ഫീഡ്‌ബാക്കും അറിയിക്കാം.</p>
+          </div>
+          <img class="card-photo" src="./developer-chat.png" alt="Chat with Developer" onerror="this.style.display='none'" onclick="openCustomModal('./developer-chat.png', 'Chat with Developer')" />
         </div>
       </div>
     </section>
 
+    <!-- Download & Installation Section -->
+    <section id="install">
+      <div class="section-header">
+        <h2>ഡൗൺലോഡ് &amp; ഇൻസ്റ്റാളേഷൻ ഗൈഡ്</h2>
+        <p>വിൻഡോസ് പോർട്ടബിൾ പതിപ്പ്, വിൻഡോസ് ഇൻസ്റ്റാളർ പതിപ്പ്, ആൻഡ്രോയ്ഡ് .apk പതിപ്പ് എന്നിവയുടെ ഇൻസ്റ്റാളേഷൻ രീതികൾ</p>
+      </div>
+
+      <div class="download-box">
+        <div>
+          <h3>👉 ഔദ്യോഗിക ഡൗൺലോഡ് പേജ് (GitHub Releases)</h3>
+          <p>ഏറ്റവും പുതിയ Windows Portable (.exe), Windows Installer, Android (.apk) ഫയലുകൾ താഴെ പറയുന്ന GitHub റിലീസ് പേജിൽ നിന്ന് സൗജന്യമായി ഡൗൺലോഡ് ചെയ്യാം.</p>
+          <p class="play-note">ശ്രദ്ധിക്കുക: ആൻഡ്രോയ്ഡ് ആപ്ലിക്കേഷൻ നിലവിൽ Google Play Store-ൽ ലഭ്യമല്ല; GitHub റിലീസ് പേജിൽ നിന്നാണ് .apk ഫയൽ ഡൗൺലോഡ് ചെയ്യേണ്ടത്.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/nidhinck-36/copsta-releases/releases/latest" target="_blank" rel="noopener">ഇപ്പോൾ ഡൗൺലോഡ് ചെയ്യുക</a>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(event, 'win-portable')">1. പുതിയ വിൻഡോസ് പിസികളിൽ (Portable)</button>
+        <button class="tab-btn" onclick="switchTab(event, 'win-installer')">2. പഴയ / സാധാരണ പിസികളിൽ (Installer)</button>
+        <button class="tab-btn" onclick="switchTab(event, 'android-apk')">3. ആൻഡ്രോയ്ഡ് ഫോണുകളിൽ (APK)</button>
+      </div>
+
+      <div id="win-portable" class="tab-panel active">
+        <h3>1. പുതിയ വിൻഡോസ് കമ്പ്യൂട്ടറുകളിൽ (Portable പതിപ്പ്)</h3>
+        <ul class="step-list">
+          <li>
+            <span class="step-num">1</span>
+            <span>റിലീസ് പേജിൽ നിന്ന് <strong>Portable .exe</strong> ഫയൽ ഡൗൺലോഡ് ചെയ്യുക.</span>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <span>പ്രോഗ്രാം ഫയൽസിൽ ഇൻസ്റ്റാൾ ചെയ്യാതെ തന്നെ ഒരു പ്രത്യേക ഫോൾഡറിൽ (ഉദാഹരണത്തിന് <span class="code-tag">CopsTA</span> ഫോൾഡറിൽ) വെച്ച് നേരിട്ട് തുറന്ന് ഉപയോഗിക്കാം.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div id="win-installer" class="tab-panel">
+        <h3>2. പഴയ / സാധാരണ വിൻഡോസ് കമ്പ്യൂട്ടറുകളിൽ (Installer പതിപ്പ്)</h3>
+        <ul class="step-list">
+          <li>
+            <span class="step-num">1</span>
+            <span>റിലീസ് പേജിൽ നിന്ന് <strong>Installer</strong> ഫയൽ ഡൗൺലോഡ് ചെയ്യുക.</span>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <span>ഫയലിൽ ഡബിൾ ക്ലിക്ക് ചെയ്ത് സ്ക്രീനിൽ കാണുന്ന നിർദ്ദേശങ്ങൾ (<span class="code-tag">Next → Install</span>) പിന്തുടർന്ന് ഇൻസ്റ്റാൾ ചെയ്യുക.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div id="android-apk" class="tab-panel">
+        <h3>3. ആൻഡ്രോയ്ഡ് ഫോണുകളിൽ (APK പതിപ്പ്)</h3>
+        <ul class="step-list">
+          <li>
+            <span class="step-num">1</span>
+            <span>ഫോൺ ബ്രൗസറിൽ മുകളിലെ GitHub റിലീസ് ലിങ്ക് തുറന്ന് ഏറ്റവും പുതിയ <strong>.apk</strong> ഫയൽ ഡൗൺലോഡ് ചെയ്യുക.</span>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <span>ഡൗൺലോഡ് ചെയ്ത .apk ഫയലിൽ ടാപ്പ് ചെയ്യുക. ആൻഡ്രോയ്ഡ് സെക്യൂരിറ്റി അനുമതി ചോദിച്ചാൽ, ആ ബ്രൗസറിന് / ഫയൽ മാനേജറിന് <span class="code-tag">Install unknown apps</span> അനുമതി നൽകിയ ശേഷം ഇൻസ്റ്റാൾ ചെയ്യുക.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Windows Security Warnings Section -->
+    <section id="warnings">
+      <div class="section-header">
+        <h2>വിൻഡോസ് പിസികളിൽ ഇൻസ്റ്റാൾ ചെയ്യുമ്പോൾ / തുറക്കുമ്പോൾ ശ്രദ്ധിക്കേണ്ട വാണിംഗുകൾ</h2>
+        <p>പുതിയ Windows 10 / Windows 11 കമ്പ്യൂട്ടറുകളിൽ സ്വതന്ത്രമായി പുറത്തിറക്കുന്ന .exe ഫയലുകൾ തുറക്കുമ്പോൾ സുരക്ഷാ മുന്നറിയിപ്പുകൾ വരുന്നത് സാധാരണമാണ്.</p>
+      </div>
+
+      <div class="warning-grid">
+        <div class="warning-card">
+          <h3>⚠️ Windows Defender SmartScreen വാണിംഗ്</h3>
+          <p>"Windows protected your PC" എന്ന മെസ്സേജ് വന്നാൽ പേടിക്കേണ്ടതില്ല. അതിലെ <span class="code-tag">More info</span> എന്ന ലിങ്കിൽ ക്ലിക്ക് ചെയ്ത ശേഷം <span class="code-tag">Run anyway</span> ബട്ടൺ അമർത്തി ആപ്ലിക്കേഷൻ തുറക്കാം.</p>
+        </div>
+
+        <div class="warning-card">
+          <h3>🛡️ Antivirus / Browser Download Warning</h3>
+          <p>ചില ആന്റിവൈറസ് പ്രോഗ്രാമുകളോ ബ്രൗസറുകളോ (Chrome / Edge) അപരിചിതമായ .exe ഫയലുകളെ താത്കാലികമായി തടയുകയോ മുന്നറിയിപ്പ് നൽകുകയോ ചെയ്യാം. ഔദ്യോഗിക GitHub റിലീസ് പേജിൽ നിന്നാണ് ഫയൽ എടുത്തതെന്ന് ഉറപ്പാക്കിയ ശേഷം <span class="code-tag">Keep / Allow</span> ഓപ്ഷൻ തിരഞ്ഞെടുക്കാം.</p>
+        </div>
+
+        <div class="warning-card">
+          <h3>📁 ഫയൽ അനുമതികളും ഫോൾഡർ ലൊക്കേഷനും</h3>
+          <p>ഡാറ്റയും ബാക്കപ്പുകളും സുരക്ഷിതമായി സേവ് ചെയ്യാനും വായിക്കാനും കഴിയുന്ന സാധാരണ യൂസർ ഫോൾഡറിലോ പ്രത്യേക വർക്ക് ഫോൾഡറിലോ വെച്ച് ഉപയോഗിക്കുക; ആപ്ലിക്കേഷൻ അപ്‌ഡേറ്റ് ചെയ്യുമ്പോൾ തുറന്നിരിക്കുന്ന വിൻഡോകൾ അടച്ച ശേഷം പുതിയ പതിപ്പ് പ്രവർത്തിപ്പിക്കുക.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infographic Poster Section -->
     <section id="poster">
-      <h2>CopsTA Complete Overview</h2>
+      <div class="section-header">
+        <h2>CopsTA Complete Overview</h2>
+        <p>ആപ്ലിക്കേഷന്റെ സമ്പൂർണ്ണ രൂപരേഖ ഒറ്റനോട്ടത്തിൽ</p>
+      </div>
       <div class="poster-box">
         <a href="./copsta-poster.png" target="_blank" rel="noopener" onclick="openCustomModal(event, './copsta-poster.png', 'CopsTA Overview Poster')">
           <img src="./copsta-poster.png" alt="CopsTA Duty, Tour Note and TA/DA Calculator for Kerala Police Poster" onerror="this.style.display='none'" />
@@ -447,17 +853,26 @@
       </div>
     </section>
 
+    <!-- Developer Section -->
     <section id="developer">
-      <h2>Developer &amp; Support</h2>
+      <div class="section-header">
+        <h2>ഡെവലപ്പർ &amp; സപ്പോർട്ട്</h2>
+        <p>നിങ്ങളുടെ സ്റ്റേഷനിലോ യൂണിറ്റിലോ ഈ ആപ്ലിക്കേഷൻ ഉപയോഗപ്രദമാകുമെന്ന് കരുതുന്നുവെങ്കിൽ, സഹപ്രവർത്തകരുമായും ഈ വിവരം പങ്കുവെക്കുക.</p>
+      </div>
+
       <div class="dev-card">
         <div class="dev-profile">
           <img class="dev-photo" src="./developer.jpg" alt="CPO 7634 Nidhin C K, Kannur City" onerror="this.style.display='none'" onclick="openCustomModal('./developer.jpg', 'CPO 7634 Nidhin C K, Kannur City')" />
           <div class="dev-info">
             <h3>Developed by CPO 7634 Nidhin C K, Kannur City</h3>
-            <p>Independent utility — not an official publication of the Kerala Police.</p>
+            <p>ഉപയോഗിക്കുന്നതിനിടയിൽ എന്തെങ്കിലും നിർദ്ദേശങ്ങളോ സംശയങ്ങളോ ഉണ്ടെങ്കിൽ Chat with Developer വഴിയോ ഫോണിലൂടെയോ അറിയിക്കാവുന്നതാണ്.</p>
+            <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 4px;">Independent utility — not an official publication of the Kerala Police.</p>
           </div>
         </div>
-        <a class="btn btn-primary" href="tel:+919020782891">Mob: 9020782891</a>
+        <div class="dev-actions">
+          <a class="btn btn-whatsapp" href="https://wa.me/919020782891" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <a class="btn btn-primary" href="tel:+919020782891">Mob: 9020782891</a>
+        </div>
       </div>
     </section>
   </main>
@@ -465,15 +880,23 @@
   <footer>
     <div class="container">
       <p><strong>Developed by CPO 7634 Nidhin C K, Kannur City</strong> • Mob: <a href="tel:+919020782891">9020782891</a></p>
-      <p>© 2026 CopsTA • <a href="https://github.com/nidhinck-36/copsta-releases/releases/latest" target="_blank" rel="noopener">GitHub Releases</a></p>
+      <p>© 2026 CopsTA • <a href="https://github.com/nidhinck-36/copsta-releases/releases/latest" target="_blank" rel="noopener">Official GitHub Releases</a></p>
     </div>
   </footer>
 
+  <!-- Fullscreen Image Modal -->
   <div class="modal" id="imgModal" onclick="closeModal()">
     <img id="modalImg" src="" alt="Preview" />
   </div>
 
   <script>
+    function switchTab(e, tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
     function openCustomModal(eOrSrc, srcOrAlt, maybeAlt) {
       let src = eOrSrc;
       let alt = srcOrAlt || 'Preview';
@@ -487,6 +910,7 @@
       modalImg.alt = alt;
       document.getElementById('imgModal').classList.add('open');
     }
+
     function closeModal() {
       document.getElementById('imgModal').classList.remove('open');
     }
