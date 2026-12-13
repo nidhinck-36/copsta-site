@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="CopsTA — Duty, Tour Note & TA/DA calculator for the Kerala Police. Developed by CPO 7634 Nidhin C K, Kannur City. Station-strength duty records, tour note generation, grade-aware travelling allowance, and print-ready forms." />
-  <meta name="keywords" content="CopsTA, Kerala Police, TA DA bill calculation, Tour Note generation, Travelling Allowance, CPO 7634 Nidhin C K, Kannur City, nidhinck-36, copsta-releases" />
+  <meta name="description" content="CopsTA — Duty, Tour Note & TA/DA calculator for the Kerala Police. Developed by CPO 7634 Nidhin C K, Kannur City. Duty Passport, TA Bill, Tour Note generation, grade-aware travelling allowance, and print-ready forms." />
+  <meta name="keywords" content="CopsTA, Kerala Police, Duty Passport, TA Bill, Tour Note generation, Travelling Allowance, CPO 7634 Nidhin C K, Kannur City, nidhinck-36, copsta-releases" />
   <meta name="author" content="CPO 7634 Nidhin C K, Kannur City" />
 
   <!-- Browser Tab & Google Search Favicon -->
@@ -28,7 +28,6 @@
       --muted: #94a3b8;
       --gold: #f5b942;
       --gold-dark: #d99b26;
-      --accent: #38bdf8;
       --border: #1e325c;
     }
 
@@ -39,7 +38,7 @@
       background: var(--bg);
       background-image: var(--bg-gradient);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
     .container {
@@ -95,7 +94,7 @@
 
     .subtitle {
       color: var(--muted);
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto 26px;
       font-size: 1.05rem;
     }
@@ -195,8 +194,8 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
     }
 
     .card {
@@ -205,6 +204,9 @@
       border-radius: 14px;
       padding: 22px;
       transition: 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .card:hover {
@@ -214,13 +216,23 @@
 
     .card h3 {
       color: var(--gold);
-      margin-bottom: 8px;
-      font-size: 1.08rem;
+      margin-bottom: 10px;
+      font-size: 1.12rem;
     }
 
     .card p {
       color: var(--muted);
       font-size: 0.95rem;
+    }
+
+    .card-photo {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
     }
 
     .poster-box {
@@ -249,18 +261,36 @@
     .dev-card {
       background: linear-gradient(135deg, rgba(15, 29, 56, 0.95), rgba(19, 39, 79, 0.85));
       border: 1px solid rgba(245, 185, 66, 0.35);
-      border-radius: 14px;
-      padding: 22px 24px;
+      border-radius: 16px;
+      padding: 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 18px;
+    }
+
+    .dev-profile {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .dev-photo {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      cursor: zoom-in;
+      flex-shrink: 0;
     }
 
     .dev-info h3 {
       color: var(--gold);
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       margin-bottom: 4px;
     }
 
@@ -310,20 +340,20 @@
   <header>
     <div class="container">
       <div class="app-icon-wrap">
-        <img src="./copsta-icon.png" alt="CopsTA App Icon" />
+        <img src="./copsta-icon.png" alt="CopsTA App Icon" onerror="this.style.display='none'" />
       </div>
 
       <div class="badge">Free Lifetime • Windows &amp; Android</div>
       <h1>CopsTA</h1>
       <p class="subtitle">
-        Duty, Tour Note &amp; TA/DA calculator for the Kerala Police. Station-strength duty records, tour note generation, grade-aware travelling allowance, passport-level bill selection and print-ready forms — all on your own device.
+        കേരള പോലീസിലെ ഡ്യൂട്ടി രേഖകൾ, ടൂർ നോട്ട് തയ്യാറാക്കൽ, TA/DA ബിൽ കണക്കുകൂട്ടൽ എന്നിവ ലളിതവും വേഗതയേറിയതുമാക്കാൻ നിർമ്മിച്ച സ്മാർട്ട് ടൂൾ. എല്ലാ വിവരങ്ങളും നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ സുരക്ഷിതമായി സൂക്ഷിക്കുന്നു.
       </p>
 
       <div class="pills">
         <span class="pill">OFFLINE FIRST</span>
         <span class="pill">NO ACCOUNT</span>
         <span class="pill">NO CLOUD</span>
-        <span class="pill">TOUR NOTE &amp; FORM T.R 56-A</span>
+        <span class="pill">DUTY PASSPORT &amp; TA BILL</span>
       </div>
 
       <div class="actions">
@@ -357,20 +387,51 @@
       <h2>പ്രധാന സവിശേഷതകൾ (Capabilities)</h2>
       <div class="grid">
         <div class="card">
-          <h3>Tour Note Generation</h3>
-          <p>ഡ്യൂട്ടി വിവരങ്ങൾ, യാത്രാ സമയങ്ങൾ, സ്ഥലങ്ങൾ, കിലോമീറ്റർ എന്നിവ അടിസ്ഥാനമാക്കി Tour Note എളുപ്പത്തിലും കൃത്യതയോടെയും തയ്യാറാക്കുന്നു.</p>
+          <div>
+            <h3>Duty Passport</h3>
+            <p>ഡ്യൂട്ടി ഓർഡറുകൾ, ടൂർ നോട്ട് നിരകൾ, ഹാൾട്ട്, കിലോമീറ്റർ, വാറന്റുകൾ, അഡ്വാൻസ്, ഗ്രേഡ് അടിസ്ഥാനമാക്കിയുള്ള TA എന്നിവ കൃത്യമായി രേഖപ്പെടുത്താനും സേവ് ചെയ്ത പാസ്‌പോർട്ടുകൾ എളുപ്പത്തിൽ അപ്‌ഡേറ്റ് ചെയ്യാനും സഹായിക്കുന്നു.</p>
+          </div>
+          <img class="card-photo" src="./duty-passport.png" alt="Duty Passport Screenshot" onerror="this.style.display='none'" onclick="openCustomModal('./duty-passport.png', 'Duty Passport')" />
         </div>
+
         <div class="card">
-          <h3>Duty Passport &amp; TA Bill</h3>
-          <p>Order, tour note rows, halt, km, warrants, advance, grade-aware TA, and print-ready Form T.R 56-A, PDF, and Excel exports.</p>
+          <div>
+            <h3>TA Bill</h3>
+            <p>തിരഞ്ഞെടുത്ത ഉദ്യോഗസ്ഥരുടെയോ പാസ്‌പോർട്ടുകളുടെയോ അടിസ്ഥാനത്തിൽ TA/DA ബിൽ തുക സ്വയമേവ കണക്കാക്കി, പ്രിന്റ് ചെയ്യാവുന്ന Form T.R 56-A, PDF, Excel എന്നിവയായി വേഗത്തിൽ തയ്യാറാക്കാം.</p>
+          </div>
+          <img class="card-photo" src="./ta-bill.png" alt="TA Bill Screenshot" onerror="this.style.display='none'" onclick="openCustomModal('./ta-bill.png', 'TA Bill')" />
         </div>
+
         <div class="card">
-          <h3>Grade, Ladder &amp; Ceiling</h3>
-          <p>Basic pay അടിസ്ഥാനമാക്കിയുള്ള Grade, Halt ladder (1 unit = ½ DA), Kerala TA/DA rules എന്നിവ സ്വയമേവ കണക്കാക്കുന്നു.</p>
+          <div>
+            <h3>Tour Note Generation</h3>
+            <p>യാത്രാ സമയങ്ങൾ, ഡ്യൂട്ടി സ്ഥലങ്ങൾ, കിലോമീറ്റർ, ഹാൾട്ട് വിവരങ്ങൾ എന്നിവ ചേർത്ത് കൃത്യമായ Tour Note എളുപ്പത്തിൽ തയ്യാറാക്കാൻ സൗകര്യമൊരുക്കുന്നു.</p>
+          </div>
+          <img class="card-photo" src="./tour-note.png" alt="Tour Note Screenshot" onerror="this.style.display='none'" onclick="openCustomModal('./tour-note.png', 'Tour Note')" />
         </div>
+
         <div class="card">
-          <h3>Offline Import &amp; AI Auditor</h3>
-          <p>Camera, scanned PDF, Excel, DMS 2.1 MDB ഇംപോർട്ട് സൗകര്യവും overlapping duties പരിശോധിക്കുന്ന AI Auditor-ഉം.</p>
+          <div>
+            <h3>Grade, Ladder &amp; Ceiling</h3>
+            <p>റാങ്ക് അല്ലാതെ ബേസിക് പേ അടിസ്ഥാനമാക്കിയുള്ള ഗ്രേഡ്, Halt ladder (1 unit = ½ DA), കിലോമീറ്റർ നിരക്കുകൾ, കേരള TA/DA സീലിംഗ് എന്നിവ താനെ കണക്കാക്കുന്നു.</p>
+          </div>
+          <img class="card-photo" src="./grade-ladder.png" alt="Grade and Ladder Screenshot" onerror="this.style.display='none'" onclick="openCustomModal('./grade-ladder.png', 'Grade & Ladder')" />
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Offline Import &amp; AI Auditor</h3>
+            <p>ക്യാമറ, സ്കാൻ ചെയ്ത PDF, Excel അല്ലെങ്കിൽ DMS 2.1 MDB എന്നിവയിൽ നിന്ന് ഡാറ്റ ഇംപോർട്ട് ചെയ്യാം. ഡ്യൂട്ടി ഓവർലാപ്പിംഗ്, ഡ്യൂപ്ലിക്കേറ്റ് എൻട്രികൾ എന്നിവ AI Auditor പരിശോധിച്ച് മുന്നറിയിപ്പ് നൽകുന്നു.</p>
+          </div>
+          <img class="card-photo" src="./ai-auditor.png" alt="Offline Import and AI Auditor Screenshot" onerror="this.style.display='none'" onclick="openCustomModal('./ai-auditor.png', 'Offline Import & AI Auditor')" />
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Registers, Station Dashboard &amp; Backup</h3>
+            <p>ഉദ്യോഗസ്ഥരുടെ വിവരങ്ങൾ, വാഹനങ്ങൾ/സ്ഥലങ്ങൾ, ലോംഗ് റോൾ, സ്റ്റേഷൻ ഡാഷ്ബോർഡ്, പാസ്‌വേഡ് സുരക്ഷ, വൺ-ഫയൽ ബാക്കപ്പ്/റീസ്റ്റോർ എന്നിവയെല്ലാം ഓഫ്‌ലൈനായി ലഭ്യമാണ്.</p>
+          </div>
+          <img class="card-photo" src="./dashboard.png" alt="Station Dashboard Screenshot" onerror="this.style.display='none'" onclick="openCustomModal('./dashboard.png', 'Station Dashboard')" />
         </div>
       </div>
     </section>
@@ -378,8 +439,8 @@
     <section id="poster">
       <h2>CopsTA Complete Overview</h2>
       <div class="poster-box">
-        <a href="./copsta-poster.png" target="_blank" rel="noopener" onclick="openModal(event)">
-          <img src="./copsta-poster.png" alt="CopsTA Duty, Tour Note and TA/DA Calculator for Kerala Police Poster" />
+        <a href="./copsta-poster.png" target="_blank" rel="noopener" onclick="openCustomModal(event, './copsta-poster.png', 'CopsTA Overview Poster')">
+          <img src="./copsta-poster.png" alt="CopsTA Duty, Tour Note and TA/DA Calculator for Kerala Police Poster" onerror="this.style.display='none'" />
         </a>
         <p class="poster-caption">ഇമേജിൽ ക്ലിക്ക് ചെയ്ത് വലുതായി കാണാം.</p>
       </div>
@@ -388,9 +449,12 @@
     <section id="developer">
       <h2>Developer &amp; Support</h2>
       <div class="dev-card">
-        <div class="dev-info">
-          <h3>Developed by CPO 7634 Nidhin C K, Kannur City</h3>
-          <p>Independent utility — not an official publication of the Kerala Police.</p>
+        <div class="dev-profile">
+          <img class="dev-photo" src="./developer.jpg" alt="CPO 7634 Nidhin C K, Kannur City" onerror="this.style.display='none'" onclick="openCustomModal('./developer.jpg', 'CPO 7634 Nidhin C K, Kannur City')" />
+          <div class="dev-info">
+            <h3>Developed by CPO 7634 Nidhin C K, Kannur City</h3>
+            <p>Independent utility — not an official publication of the Kerala Police.</p>
+          </div>
         </div>
         <a class="btn btn-primary" href="tel:+919020782891">Mob: 9020782891</a>
       </div>
@@ -405,12 +469,21 @@
   </footer>
 
   <div class="modal" id="imgModal" onclick="closeModal()">
-    <img src="./copsta-poster.png" alt="CopsTA Poster Full View" />
+    <img id="modalImg" src="" alt="Preview" />
   </div>
 
   <script>
-    function openModal(e) {
-      e.preventDefault();
+    function openCustomModal(eOrSrc, srcOrAlt, maybeAlt) {
+      let src = eOrSrc;
+      let alt = srcOrAlt || 'Preview';
+      if (eOrSrc && eOrSrc.preventDefault) {
+        eOrSrc.preventDefault();
+        src = srcOrAlt;
+        alt = maybeAlt || 'Preview';
+      }
+      const modalImg = document.getElementById('modalImg');
+      modalImg.src = src;
+      modalImg.alt = alt;
       document.getElementById('imgModal').classList.add('open');
     }
     function closeModal() {
