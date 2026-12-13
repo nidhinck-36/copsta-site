@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="CopsTA — Duty, Tour Note & TA/DA calculator for the Kerala Police. Station-strength duty records, grade-aware travelling allowance, passport-level bill selection and print-ready forms on your own device." />
-  <meta name="keywords" content="CopsTA, Kerala Police, TA DA bill calculation, Tour Note generation, Travelling Allowance, Halt ladder, Duty Passport, nidhinck-36, copsta-releases" />
-  
+  <meta name="description" content="CopsTA — Duty, Tour Note & TA/DA calculator for the Kerala Police. Developed by CPO 7634 Nidhin C K, Kannur City. Station-strength duty records, tour note generation, grade-aware travelling allowance, and print-ready forms." />
+  <meta name="keywords" content="CopsTA, Kerala Police, TA DA bill calculation, Tour Note generation, Travelling Allowance, CPO 7634 Nidhin C K, Kannur City, nidhinck-36, copsta-releases" />
+  <meta name="author" content="CPO 7634 Nidhin C K, Kannur City" />
+
   <!-- Browser Tab & Google Search Favicon -->
   <link rel="icon" type="image/png" href="./copsta-icon.png" />
   <link rel="apple-touch-icon" href="./copsta-icon.png" />
 
   <!-- Social Share Preview -->
   <meta property="og:title" content="CopsTA — Duty, Tour Note & TA/DA Calculator for Kerala Police" />
-  <meta property="og:description" content="100% Offline-first Duty, Tour Note & TA/DA calculator built for Kerala Police." />
+  <meta property="og:description" content="100% Offline-first Duty, Tour Note & TA/DA calculator built for Kerala Police by CPO 7634 Nidhin C K, Kannur City." />
   <meta property="og:image" content="./copsta-poster.png" />
   <meta property="og:type" content="website" />
 
@@ -245,11 +246,38 @@
       font-size: 0.9rem;
     }
 
+    .dev-card {
+      background: linear-gradient(135deg, rgba(15, 29, 56, 0.95), rgba(19, 39, 79, 0.85));
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .dev-info h3 {
+      color: var(--gold);
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .dev-info p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
     footer {
-      padding: 28px 0;
+      padding: 32px 0;
       text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
+    }
+
+    footer p {
+      margin-bottom: 6px;
     }
 
     footer a {
@@ -288,14 +316,14 @@
       <div class="badge">Free Lifetime • Windows &amp; Android</div>
       <h1>CopsTA</h1>
       <p class="subtitle">
-        Duty, Tour Note &amp; TA/DA calculator for the Kerala Police. Station-strength duty records, grade-aware travelling allowance, passport-level bill selection and print-ready forms — all on your own device.
+        Duty, Tour Note &amp; TA/DA calculator for the Kerala Police. Station-strength duty records, tour note generation, grade-aware travelling allowance, passport-level bill selection and print-ready forms — all on your own device.
       </p>
 
       <div class="pills">
         <span class="pill">OFFLINE FIRST</span>
         <span class="pill">NO ACCOUNT</span>
         <span class="pill">NO CLOUD</span>
-        <span class="pill">FORM T.R 56-A</span>
+        <span class="pill">TOUR NOTE &amp; FORM T.R 56-A</span>
       </div>
 
       <div class="actions">
@@ -329,6 +357,10 @@
       <h2>പ്രധാന സവിശേഷതകൾ (Capabilities)</h2>
       <div class="grid">
         <div class="card">
+          <h3>Tour Note Generation</h3>
+          <p>ഡ്യൂട്ടി വിവരങ്ങൾ, യാത്രാ സമയങ്ങൾ, സ്ഥലങ്ങൾ, കിലോമീറ്റർ എന്നിവ അടിസ്ഥാനമാക്കി Tour Note എളുപ്പത്തിലും കൃത്യതയോടെയും തയ്യാറാക്കുന്നു.</p>
+        </div>
+        <div class="card">
           <h3>Duty Passport &amp; TA Bill</h3>
           <p>Order, tour note rows, halt, km, warrants, advance, grade-aware TA, and print-ready Form T.R 56-A, PDF, and Excel exports.</p>
         </div>
@@ -352,10 +384,22 @@
         <p class="poster-caption">ഇമേജിൽ ക്ലിക്ക് ചെയ്ത് വലുതായി കാണാം.</p>
       </div>
     </section>
+
+    <section id="developer">
+      <h2>Developer &amp; Support</h2>
+      <div class="dev-card">
+        <div class="dev-info">
+          <h3>Developed by CPO 7634 Nidhin C K, Kannur City</h3>
+          <p>Independent utility — not an official publication of the Kerala Police.</p>
+        </div>
+        <a class="btn btn-primary" href="tel:+919020782891">Mob: 9020782891</a>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="container">
+      <p><strong>Developed by CPO 7634 Nidhin C K, Kannur City</strong> • Mob: <a href="tel:+919020782891">9020782891</a></p>
       <p>© 2026 CopsTA • <a href="https://github.com/nidhinck-36/copsta-releases/releases/latest" target="_blank" rel="noopener">GitHub Releases</a></p>
     </div>
   </footer>
