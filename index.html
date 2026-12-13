@@ -5,16 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="CopsTA — Duty, Tour Note & TA/DA calculator for the Kerala Police. Station-strength duty records, grade-aware travelling allowance, passport-level bill selection and print-ready forms on your own device." />
   <meta name="keywords" content="CopsTA, Kerala Police, TA DA bill calculation, Tour Note generation, Travelling Allowance, Halt ladder, Duty Passport, nidhinck-36, copsta-releases" />
+  
+  <!-- Browser Tab & Google Search Favicon -->
+  <link rel="icon" type="image/png" href="./copsta-icon.png" />
+  <link rel="apple-touch-icon" href="./copsta-icon.png" />
+
+  <!-- Social Share Preview -->
+  <meta property="og:title" content="CopsTA — Duty, Tour Note & TA/DA Calculator for Kerala Police" />
+  <meta property="og:description" content="100% Offline-first Duty, Tour Note & TA/DA calculator built for Kerala Police." />
+  <meta property="og:image" content="./copsta-poster.png" />
+  <meta property="og:type" content="website" />
+
   <title>CopsTA — Duty, Tour Note & TA/DA Calculator for Kerala Police</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #131c31;
+      --bg: #081226;
+      --bg-gradient: radial-gradient(circle at top center, #13274f 0%, #081226 65%);
+      --card: #0f1d38;
+      --card-hover: #15284c;
       --text: #f8fafc;
       --muted: #94a3b8;
+      --gold: #f5b942;
+      --gold-dark: #d99b26;
       --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --border: #1e293b;
+      --border: #1e325c;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,43 +36,84 @@
     body {
       font-family: "Noto Sans Malayalam", system-ui, -apple-system, Arial, sans-serif;
       background: var(--bg);
+      background-image: var(--bg-gradient);
       color: var(--text);
       line-height: 1.7;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
     header {
-      padding: 56px 0 40px;
+      padding: 56px 0 48px;
       text-align: center;
       border-bottom: 1px solid var(--border);
     }
 
+    .app-icon-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      padding: 6px;
+      background: linear-gradient(145deg, rgba(245, 185, 66, 0.35), rgba(56, 189, 248, 0.15));
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+      display: block;
+    }
+
     .badge {
       display: inline-block;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
+      background: rgba(245, 185, 66, 0.14);
+      color: var(--gold);
       padding: 5px 14px;
       border-radius: 999px;
       font-size: 0.85rem;
+      font-weight: 600;
       margin-bottom: 14px;
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(245, 185, 66, 0.35);
     }
 
     h1 {
-      font-size: 2.5rem;
+      font-size: 2.7rem;
       margin-bottom: 12px;
+      letter-spacing: -0.5px;
     }
 
     .subtitle {
       color: var(--muted);
       max-width: 720px;
-      margin: 0 auto 24px;
+      margin: 0 auto 26px;
       font-size: 1.05rem;
+    }
+
+    .pills {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .pill {
+      background: rgba(15, 29, 56, 0.9);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
     }
 
     .actions {
@@ -69,65 +124,72 @@
     }
 
     .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
       transition: 0.2s ease;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #082f49;
+      background: var(--gold);
+      color: #081226;
+      box-shadow: 0 6px 20px rgba(245, 185, 66, 0.25);
     }
 
     .btn-primary:hover {
-      background: var(--accent-dark);
-      color: #fff;
+      background: var(--gold-dark);
+      transform: translateY(-1px);
     }
 
     .btn-secondary {
       background: var(--card);
       color: var(--text);
-      border: 1px solid #334155;
+      border: 1px solid var(--border);
     }
 
     .btn-secondary:hover {
-      border-color: var(--accent);
+      border-color: var(--gold);
+      background: var(--card-hover);
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .stat-item {
+      background: rgba(15, 29, 56, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--gold);
+    }
+
+    .stat-item span {
+      font-size: 0.85rem;
+      color: var(--muted);
     }
 
     section {
-      padding: 44px 0;
+      padding: 48px 0;
       border-bottom: 1px solid var(--border);
     }
 
     h2 {
       font-size: 1.5rem;
       margin-bottom: 18px;
-    }
-
-    .poster-box {
-      background: var(--card);
-      border: 1px solid #1e293b;
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .poster-box img {
-      max-width: 100%;
-      width: 680px;
-      height: auto;
-      border-radius: 10px;
-      display: block;
-      margin: 0 auto 14px;
-      cursor: zoom-in;
-    }
-
-    .poster-caption {
-      color: var(--muted);
-      font-size: 0.92rem;
     }
 
     .grid {
@@ -138,13 +200,19 @@
 
     .card {
       background: var(--card);
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(245, 185, 66, 0.45);
+      transform: translateY(-2px);
     }
 
     .card h3 {
-      color: var(--accent);
+      color: var(--gold);
       margin-bottom: 8px;
       font-size: 1.08rem;
     }
@@ -152,6 +220,29 @@
     .card p {
       color: var(--muted);
       font-size: 0.95rem;
+    }
+
+    .poster-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .poster-box img {
+      max-width: 100%;
+      width: 720px;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto 12px;
+      cursor: zoom-in;
+    }
+
+    .poster-caption {
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
     footer {
@@ -162,11 +253,10 @@
     }
 
     footer a {
-      color: var(--accent);
+      color: var(--gold);
       text-decoration: none;
     }
 
-    /* Lightbox modal when clicking poster */
     .modal {
       display: none;
       position: fixed;
@@ -179,9 +269,7 @@
       cursor: zoom-out;
     }
 
-    .modal.open {
-      display: flex;
-    }
+    .modal.open { display: flex; }
 
     .modal img {
       max-width: 100%;
@@ -193,46 +281,75 @@
 <body>
   <header>
     <div class="container">
-      <div class="badge">100% Offline First • Windows & Android</div>
+      <div class="app-icon-wrap">
+        <img src="./copsta-icon.png" alt="CopsTA App Icon" />
+      </div>
+
+      <div class="badge">Free Lifetime • Windows &amp; Android</div>
       <h1>CopsTA</h1>
       <p class="subtitle">
         Duty, Tour Note &amp; TA/DA calculator for the Kerala Police. Station-strength duty records, grade-aware travelling allowance, passport-level bill selection and print-ready forms — all on your own device.
       </p>
+
+      <div class="pills">
+        <span class="pill">OFFLINE FIRST</span>
+        <span class="pill">NO ACCOUNT</span>
+        <span class="pill">NO CLOUD</span>
+        <span class="pill">FORM T.R 56-A</span>
+      </div>
+
       <div class="actions">
         <a class="btn btn-primary" href="https://github.com/nidhinck-36/copsta-releases/releases/latest" target="_blank" rel="noopener">Download Latest Release</a>
-        <a class="btn btn-secondary" href="#poster">Poster &amp; Overview</a>
+        <a class="btn btn-secondary" href="#poster">Full Infographic Poster</a>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-item">
+          <strong>100%</strong>
+          <span>Works Offline</span>
+        </div>
+        <div class="stat-item">
+          <strong>6 Forms</strong>
+          <span>Print-Ready PDF &amp; Excel</span>
+        </div>
+        <div class="stat-item">
+          <strong>4 Pay Grades</strong>
+          <span>Auto Ladder &amp; Ceiling</span>
+        </div>
+        <div class="stat-item">
+          <strong>Windows &amp; Android</strong>
+          <span>x64 EXE &amp; arm64 APK</span>
+        </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section id="poster">
-      <h2>CopsTA Overview Poster</h2>
-      <div class="poster-box">
-        <a href="./copsta-poster.png" target="_blank" rel="noopener" onclick="openModal(event)">
-          <img src="./copsta-poster.png" alt="CopsTA Duty, Tour Note and TA/DA Calculator for Kerala Police Poster" />
-        </a>
-        <p class="poster-caption">
-          ഇമേജിൽ ക്ലിക്ക് ചെയ്ത് വലുതായി കാണാം. (ഫയൽ പേര് <strong>copsta-poster.png</strong> എന്ന് തന്നെ റിപ്പോസിറ്ററിയിൽ അപ്‌ലോഡ് ചെയ്യുക).
-        </p>
-      </div>
-    </section>
-
     <section id="capabilities">
       <h2>പ്രധാന സവിശേഷതകൾ (Capabilities)</h2>
       <div class="grid">
         <div class="card">
           <h3>Duty Passport &amp; TA Bill</h3>
-          <p>Order, tour note rows, halt, km, warrants, advance, grade-aware TA, and print-ready Form T.R 56-A / PDF / Excel.</p>
+          <p>Order, tour note rows, halt, km, warrants, advance, grade-aware TA, and print-ready Form T.R 56-A, PDF, and Excel exports.</p>
         </div>
         <div class="card">
           <h3>Grade, Ladder &amp; Ceiling</h3>
-          <p>Basic pay അടിസ്ഥാനമാക്കിയുള്ള Grade, Halt ladder (1 unit = ½ DA), Kerala TA/DA rules എന്നിവ കൃത്യമായി കണക്കാക്കുന്നു.</p>
+          <p>Basic pay അടിസ്ഥാനമാക്കിയുള്ള Grade, Halt ladder (1 unit = ½ DA), Kerala TA/DA rules എന്നിവ സ്വയമേവ കണക്കാക്കുന്നു.</p>
         </div>
         <div class="card">
-          <h3>Offline &amp; Private</h3>
-          <p>No account, no cloud, no server required. ഡാറ്റ നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ സുരക്ഷിതമായി സൂക്ഷിക്കുന്നു.</p>
+          <h3>Offline Import &amp; AI Auditor</h3>
+          <p>Camera, scanned PDF, Excel, DMS 2.1 MDB ഇംപോർട്ട് സൗകര്യവും overlapping duties പരിശോധിക്കുന്ന AI Auditor-ഉം.</p>
         </div>
+      </div>
+    </section>
+
+    <section id="poster">
+      <h2>CopsTA Complete Overview</h2>
+      <div class="poster-box">
+        <a href="./copsta-poster.png" target="_blank" rel="noopener" onclick="openModal(event)">
+          <img src="./copsta-poster.png" alt="CopsTA Duty, Tour Note and TA/DA Calculator for Kerala Police Poster" />
+        </a>
+        <p class="poster-caption">ഇമേജിൽ ക്ലിക്ക് ചെയ്ത് വലുതായി കാണാം.</p>
       </div>
     </section>
   </main>
