@@ -350,6 +350,45 @@
       cursor: zoom-in;
     }
 
+    /* Tutorial Video Section */
+    .tutorial-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .video-embed-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #020617;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .video-embed-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .tutorial-meta {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
     /* Download & Install Tabs */
     .download-box {
       background: linear-gradient(135deg, rgba(14, 28, 54, 0.95), rgba(22, 44, 82, 0.85));
@@ -607,6 +646,7 @@
       </a>
       <div class="nav-links">
         <a href="#features">പ്രധാന ഫീച്ചറുകൾ</a>
+        <a href="#tutorial">ട്യൂട്ടോറിയൽ വീഡിയോ</a>
         <a href="#install">ഡൗൺലോഡ് &amp; ഇൻസ്റ്റാളേഷൻ</a>
         <a href="#warnings">വിൻഡോസ് വാണിംഗുകൾ</a>
         <a href="#poster">പോസ്റ്റർ</a>
@@ -642,6 +682,7 @@
 
       <div class="actions">
         <a class="btn btn-primary" href="https://github.com/nidhinck-36/copsta-releases/releases/latest" target="_blank" rel="noopener">ഔദ്യോഗിക ഡൗൺലോഡ് ലിങ്ക് (Latest Release)</a>
+        <a class="btn btn-secondary" href="#tutorial">ട്യൂട്ടോറിയൽ വീഡിയോ</a>
         <a class="btn btn-secondary" href="#install">ഇൻസ്റ്റാളേഷൻ ഗൈഡ്</a>
       </div>
 
@@ -749,6 +790,29 @@
       </div>
     </section>
 
+    <!-- Tutorial Video Section -->
+    <section id="tutorial">
+      <div class="section-header">
+        <h2>CopsTA ട്യൂട്ടോറിയൽ വീഡിയോ</h2>
+        <p>വർക്ക്‌സ്പേസ് സജ്ജീകരണം, നോമിനൽ റോൾ, ഡ്യൂട്ടി പാസ്‌പോർട്ട്, TA ബിൽ (Form TR 56A), റിപ്പോർട്ടുകൾ എന്നിവയുടെ പൂർണ്ണ വിവരണം</p>
+      </div>
+
+      <div class="tutorial-box">
+        <div class="video-embed-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/IUqLksCLxdQ"
+            title="CopsTA Tutorial Video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="tutorial-meta">
+          <span>വീഡിയോ പ്ലേ ആകുന്നില്ലെങ്കിൽ YouTube-ൽ നേരിട്ട് കാണാം.</span>
+          <a class="btn btn-secondary" href="https://youtu.be/IUqLksCLxdQ" target="_blank" rel="noopener">YouTube-ൽ തുറക്കുക</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Download & Installation Section -->
     <section id="install">
       <div class="section-header">
@@ -767,153 +831,4 @@
 
       <div class="tabs">
         <button class="tab-btn active" onclick="switchTab(event, 'win-portable')">1. പുതിയ വിൻഡോസ് പിസികളിൽ (Portable)</button>
-        <button class="tab-btn" onclick="switchTab(event, 'win-installer')">2. പഴയ / സാധാരണ പിസികളിൽ (Installer)</button>
-        <button class="tab-btn" onclick="switchTab(event, 'android-apk')">3. ആൻഡ്രോയ്ഡ് ഫോണുകളിൽ (APK)</button>
-      </div>
-
-      <div id="win-portable" class="tab-panel active">
-        <h3>1. പുതിയ വിൻഡോസ് കമ്പ്യൂട്ടറുകളിൽ (Portable പതിപ്പ്)</h3>
-        <ul class="step-list">
-          <li>
-            <span class="step-num">1</span>
-            <span>റിലീസ് പേജിൽ നിന്ന് <strong>Portable .exe</strong> ഫയൽ ഡൗൺലോഡ് ചെയ്യുക.</span>
-          </li>
-          <li>
-            <span class="step-num">2</span>
-            <span>പ്രോഗ്രാം ഫയൽസിൽ ഇൻസ്റ്റാൾ ചെയ്യാതെ തന്നെ ഒരു പ്രത്യേക ഫോൾഡറിൽ (ഉദാഹരണത്തിന് <span class="code-tag">CopsTA</span> ഫോൾഡറിൽ) വെച്ച് നേരിട്ട് തുറന്ന് ഉപയോഗിക്കാം.</span>
-          </li>
-        </ul>
-      </div>
-
-      <div id="win-installer" class="tab-panel">
-        <h3>2. പഴയ / സാധാരണ വിൻഡോസ് കമ്പ്യൂട്ടറുകളിൽ (Installer പതിപ്പ്)</h3>
-        <ul class="step-list">
-          <li>
-            <span class="step-num">1</span>
-            <span>റിലീസ് പേജിൽ നിന്ന് <strong>Installer</strong> ഫയൽ ഡൗൺലോഡ് ചെയ്യുക.</span>
-          </li>
-          <li>
-            <span class="step-num">2</span>
-            <span>ഫയലിൽ ഡബിൾ ക്ലിക്ക് ചെയ്ത് സ്ക്രീനിൽ കാണുന്ന നിർദ്ദേശങ്ങൾ (<span class="code-tag">Next → Install</span>) പിന്തുടർന്ന് ഇൻസ്റ്റാൾ ചെയ്യുക.</span>
-          </li>
-        </ul>
-      </div>
-
-      <div id="android-apk" class="tab-panel">
-        <h3>3. ആൻഡ്രോയ്ഡ് ഫോണുകളിൽ (APK പതിപ്പ്)</h3>
-        <ul class="step-list">
-          <li>
-            <span class="step-num">1</span>
-            <span>ഫോൺ ബ്രൗസറിൽ മുകളിലെ GitHub റിലീസ് ലിങ്ക് തുറന്ന് ഏറ്റവും പുതിയ <strong>.apk</strong> ഫയൽ ഡൗൺലോഡ് ചെയ്യുക.</span>
-          </li>
-          <li>
-            <span class="step-num">2</span>
-            <span>ഡൗൺലോഡ് ചെയ്ത .apk ഫയലിൽ ടാപ്പ് ചെയ്യുക. ആൻഡ്രോയ്ഡ് സെക്യൂരിറ്റി അനുമതി ചോദിച്ചാൽ, ആ ബ്രൗസറിന് / ഫയൽ മാനേജറിന് <span class="code-tag">Install unknown apps</span> അനുമതി നൽകിയ ശേഷം ഇൻസ്റ്റാൾ ചെയ്യുക.</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Windows Security Warnings Section -->
-    <section id="warnings">
-      <div class="section-header">
-        <h2>വിൻഡോസ് പിസികളിൽ ഇൻസ്റ്റാൾ ചെയ്യുമ്പോൾ / തുറക്കുമ്പോൾ ശ്രദ്ധിക്കേണ്ട വാണിംഗുകൾ</h2>
-        <p>പുതിയ Windows 10 / Windows 11 കമ്പ്യൂട്ടറുകളിൽ സ്വതന്ത്രമായി പുറത്തിറക്കുന്ന .exe ഫയലുകൾ തുറക്കുമ്പോൾ സുരക്ഷാ മുന്നറിയിപ്പുകൾ വരുന്നത് സാധാരണമാണ്.</p>
-      </div>
-
-      <div class="warning-grid">
-        <div class="warning-card">
-          <h3>⚠️ Windows Defender SmartScreen വാണിംഗ്</h3>
-          <p>"Windows protected your PC" എന്ന മെസ്സേജ് വന്നാൽ പേടിക്കേണ്ടതില്ല. അതിലെ <span class="code-tag">More info</span> എന്ന ലിങ്കിൽ ക്ലിക്ക് ചെയ്ത ശേഷം <span class="code-tag">Run anyway</span> ബട്ടൺ അമർത്തി ആപ്ലിക്കേഷൻ തുറക്കാം.</p>
-        </div>
-
-        <div class="warning-card">
-          <h3>🛡️ Antivirus / Browser Download Warning</h3>
-          <p>ചില ആന്റിവൈറസ് പ്രോഗ്രാമുകളോ ബ്രൗസറുകളോ (Chrome / Edge) അപരിചിതമായ .exe ഫയലുകളെ താത്കാലികമായി തടയുകയോ മുന്നറിയിപ്പ് നൽകുകയോ ചെയ്യാം. ഔദ്യോഗിക GitHub റിലീസ് പേജിൽ നിന്നാണ് ഫയൽ എടുത്തതെന്ന് ഉറപ്പാക്കിയ ശേഷം <span class="code-tag">Keep / Allow</span> ഓപ്ഷൻ തിരഞ്ഞെടുക്കാം.</p>
-        </div>
-
-        <div class="warning-card">
-          <h3>📁 ഫയൽ അനുമതികളും ഫോൾഡർ ലൊക്കേഷനും</h3>
-          <p>ഡാറ്റയും ബാക്കപ്പുകളും സുരക്ഷിതമായി സേവ് ചെയ്യാനും വായിക്കാനും കഴിയുന്ന സാധാരണ യൂസർ ഫോൾഡറിലോ പ്രത്യേക വർക്ക് ഫോൾഡറിലോ വെച്ച് ഉപയോഗിക്കുക; ആപ്ലിക്കേഷൻ അപ്‌ഡേറ്റ് ചെയ്യുമ്പോൾ തുറന്നിരിക്കുന്ന വിൻഡോകൾ അടച്ച ശേഷം പുതിയ പതിപ്പ് പ്രവർത്തിപ്പിക്കുക.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Infographic Poster Section -->
-    <section id="poster">
-      <div class="section-header">
-        <h2>CopsTA Complete Overview</h2>
-        <p>ആപ്ലിക്കേഷന്റെ സമ്പൂർണ്ണ രൂപരേഖ ഒറ്റനോട്ടത്തിൽ</p>
-      </div>
-      <div class="poster-box">
-        <a href="./copsta-poster.png" target="_blank" rel="noopener" onclick="openCustomModal(event, './copsta-poster.png', 'CopsTA Overview Poster')">
-          <img src="./copsta-poster.png" alt="CopsTA Duty, Tour Note and TA/DA Calculator for Kerala Police Poster" onerror="this.style.display='none'" />
-        </a>
-        <p class="poster-caption">ഇമേജിൽ ക്ലിക്ക് ചെയ്ത് വലുതായി കാണാം.</p>
-      </div>
-    </section>
-
-    <!-- Developer Section -->
-    <section id="developer">
-      <div class="section-header">
-        <h2>ഡെവലപ്പർ &amp; സപ്പോർട്ട്</h2>
-        <p>നിങ്ങളുടെ സ്റ്റേഷനിലോ യൂണിറ്റിലോ ഈ ആപ്ലിക്കേഷൻ ഉപയോഗപ്രദമാകുമെന്ന് കരുതുന്നുവെങ്കിൽ, സഹപ്രവർത്തകരുമായും ഈ വിവരം പങ്കുവെക്കുക.</p>
-      </div>
-
-      <div class="dev-card">
-        <div class="dev-profile">
-          <img class="dev-photo" src="./developer.jpg" alt="CPO 7634 Nidhin C K, Kannur City" onerror="this.style.display='none'" onclick="openCustomModal('./developer.jpg', 'CPO 7634 Nidhin C K, Kannur City')" />
-          <div class="dev-info">
-            <h3>Developed by CPO 7634 Nidhin C K, Kannur City</h3>
-            <p>ഉപയോഗിക്കുന്നതിനിടയിൽ എന്തെങ്കിലും നിർദ്ദേശങ്ങളോ സംശയങ്ങളോ ഉണ്ടെങ്കിൽ Chat with Developer വഴിയോ ഫോണിലൂടെയോ അറിയിക്കാവുന്നതാണ്.</p>
-            <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 4px;">Independent utility — not an official publication of the Kerala Police.</p>
-          </div>
-        </div>
-        <div class="dev-actions">
-          <a class="btn btn-whatsapp" href="https://wa.me/919020782891" target="_blank" rel="noopener">Chat on WhatsApp</a>
-          <a class="btn btn-primary" href="tel:+919020782891">Mob: 9020782891</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p><strong>Developed by CPO 7634 Nidhin C K, Kannur City</strong> • Mob: <a href="tel:+919020782891">9020782891</a></p>
-      <p>© 2026 CopsTA • <a href="https://github.com/nidhinck-36/copsta-releases/releases/latest" target="_blank" rel="noopener">Official GitHub Releases</a></p>
-    </div>
-  </footer>
-
-  <!-- Fullscreen Image Modal -->
-  <div class="modal" id="imgModal" onclick="closeModal()">
-    <img id="modalImg" src="" alt="Preview" />
-  </div>
-
-  <script>
-    function switchTab(e, tabId) {
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
-      e.currentTarget.classList.add('active');
-      document.getElementById(tabId).classList.add('active');
-    }
-
-    function openCustomModal(eOrSrc, srcOrAlt, maybeAlt) {
-      let src = eOrSrc;
-      let alt = srcOrAlt || 'Preview';
-      if (eOrSrc && eOrSrc.preventDefault) {
-        eOrSrc.preventDefault();
-        src = srcOrAlt;
-        alt = maybeAlt || 'Preview';
-      }
-      const modalImg = document.getElementById('modalImg');
-      modalImg.src = src;
-      modalImg.alt = alt;
-      document.getElementById('imgModal').classList.add('open');
-    }
-
-    function closeModal() {
-      document.getElementById('imgModal').classList.remove('open');
-    }
-  </script>
-</body>
-</html>
+        <button class="tab-btn" onclick="switchTab(event, 'win-installer')">2
